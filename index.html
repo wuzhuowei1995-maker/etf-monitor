@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全市场29行业年线偏离率监控看板 (2026-12-01)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background-color: #ffffff;
+    color: #1f2937;
+    margin: 12px;
+  }
+  .dashboard-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: #ffffff;
+  }
+  .summary-header {
+    padding: 4px 4px 12px 4px;
+    line-height: 1.8;
+  }
+  .summary-meta {
+    color: #6b7280;
+    font-size: 13.5px;
+  }
+  .summary-counts {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .cnt-red { color: #c93b3b; font-weight: 700; }
+  .cnt-yellow { color: #b7891e; font-weight: 700; }
+  .cnt-normal { color: #4b5563; }
+  .sep { color: #9ca3af; margin: 0 8px; }
+
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table.monitor-table {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    table-layout: fixed;
+  }
+  table.monitor-table thead th {
+    background-color: #ffffff;
+    color: #111827;
+    font-weight: 700;
+    text-align: center;
+    padding: 10px 6px;
+    border-bottom: 1.5px solid #d1d5db;
+    line-height: 1.35;
+  }
+  table.monitor-table tbody td {
+    padding: 8px 6px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+    line-height: 1.4;
+  }
+  table.monitor-table tbody tr:hover {
+    filter: brightness(0.97);
+  }
+
+  /* 手机端横向滑动时固定首列“状态” */
+  .col-status {
+    width: 10%;
+    text-align: left;
+    padding-left: 8px !important;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+  }
+  thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background-color: #ffffff;
+  }
+  .col-name   { width: 18%; text-align: left; }
+  .col-date   { width: 10.5%; text-align: left; }
+  .col-num    { width: 8.5%; text-align: center; font-variant-numeric: tabular-nums; }
+  .col-span   { width: 7.2%; text-align: center; font-size: 13px; }
+  .col-code   { width: 8.3%; text-align: center; font-variant-numeric: tabular-nums; }
+  .col-fund   { width: 20.5%; text-align: left; }
+
+  .span-full  { color: #374151; }
+  .span-short { color: #9ca3af; }
+
+  tr.row-red, tr.row-red td.col-status { background-color: #ffd7d8; }
+  tr.row-red .status-text { color: #c93b3b; font-weight: 700; }
+
+  tr.row-yellow, tr.row-yellow td.col-status { background-color: #fff1b4; }
+  tr.row-yellow .status-text { color: #6e5d1a; font-weight: 600; }
+
+  tr.row-normal, tr.row-normal td.col-status { background-color: #ffffff; }
+  tr.row-normal .status-text { color: #4a5568; }
+
+  tr.row-unknown, tr.row-unknown td.col-status { background-color: #f3f4f6; }
+</style>
+</head>
+<body>
+<div class="dashboard-wrap">
+  <div class="summary-header">
+    <div class="summary-meta">刷新时间：2026-12-02 04:07 (北京时间) <span class="sep">|</span> 最新收盘日：2026-12-01 <span class="sep">|</span> 共 29 行</div>
+    <div class="summary-counts">
+      <span class="cnt-red">红色 2</span>
+      <span class="sep">|</span>
+      <span class="cnt-yellow">黄色 15</span>
+      <span class="sep">|</span>
+      <span class="cnt-normal">常规 12</span>
+      <span class="sep">|</span>
+      <span class="cnt-normal">未确认 0</span>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table class="monitor-table">
+      <thead>
+        <tr>
+          <th>状态</th>
+          <th>指数名称</th>
+          <th>行情日期</th>
+          <th>年线偏离<br>率</th>
+          <th>历史百分<br>位</th>
+          <th>底部<br>档</th>
+          <th>数据<br>跨度</th>
+          <th>基金代<br>码</th>
+          <th>对应基金</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr class="row-red">
+          <td class="col-status status-text">红 · 底部区</td>
+          <td class="col-name">国证钢铁行业指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-21.59%</td>
+          <td class="col-num">0.865%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">168203</td>
+          <td class="col-fund">国联国证钢铁行业指数（LOF）A</td>
+        </tr>
+        
+        <tr class="row-red">
+          <td class="col-status status-text">红 · 底部区</td>
+          <td class="col-name">国证粮食产业指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-19.10%</td>
+          <td class="col-num">1.360%</td>
+          <td class="col-num">5%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">159698</td>
+          <td class="col-fund">鹏华国证粮食产业ETF</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">中证军工指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-23.03%</td>
+          <td class="col-num">1.195%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">512660</td>
+          <td class="col-fund">国泰中证军工ETF</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">有色金属</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-26.70%</td>
+          <td class="col-num">1.648%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">512400</td>
+          <td class="col-fund">南方中证申万有色金属ETF</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">深A软件与互联网指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-24.19%</td>
+          <td class="col-num">2.019%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">159852</td>
+          <td class="col-fund">嘉实中证软件服务ETF</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">国证新能源汽车指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-27.57%</td>
+          <td class="col-num">2.431%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">160225</td>
+          <td class="col-fund">国泰国证新能源汽车指数（LOF）A</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">国证通信指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-22.15%</td>
+          <td class="col-num">2.761%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">159507</td>
+          <td class="col-fund">广发国证通信ETF</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">国证高铁指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-22.23%</td>
+          <td class="col-num">2.925%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">160135</td>
+          <td class="col-fund">南方中证高铁产业指数（LOF）A</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">中证光伏产业指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-29.56%</td>
+          <td class="col-num">2.934%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-short">4.9年</span></td>
+          <td class="col-code">515790</td>
+          <td class="col-fund">华泰柏瑞中证光伏产业ETF</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">中证细分化工产业指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-19.63%</td>
+          <td class="col-num">3.150%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-short">4.7年</span></td>
+          <td class="col-code">516020</td>
+          <td class="col-fund">华泰柏瑞中证细分化工产业ETF</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">中证环保产业指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-23.59%</td>
+          <td class="col-num">4.986%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">512580</td>
+          <td class="col-fund">广发中证环保产业ETF</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">中证工程机械主题指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-15.16%</td>
+          <td class="col-num">6.188%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-short">2.1年</span></td>
+          <td class="col-code">560280</td>
+          <td class="col-fund">广发中证工程机械主题ETF</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">中证消费电子主题指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-18.46%</td>
+          <td class="col-num">6.226%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-short">4.2年</span></td>
+          <td class="col-code">159732</td>
+          <td class="col-fund">华夏中证消费电子主题ETF</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">恒生A股电网设备指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-19.96%</td>
+          <td class="col-num">7.306%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-short">0.9年</span></td>
+          <td class="col-code">159320</td>
+          <td class="col-fund">广发恒生A股电网设备ETF</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">国证数字传媒主题指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-19.86%</td>
+          <td class="col-num">10.136%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">512980</td>
+          <td class="col-fund">广发中证传媒ETF</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">中证机器人指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-13.40%</td>
+          <td class="col-num">13.043%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-short">3.9年</span></td>
+          <td class="col-code">562500</td>
+          <td class="col-fund">华夏中证机器人ETF</td>
+        </tr>
+        
+        <tr class="row-yellow">
+          <td class="col-status status-text">黄 · 观察区</td>
+          <td class="col-name">国证绿色电力指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-13.26%</td>
+          <td class="col-num">13.574%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-short">5.1年</span></td>
+          <td class="col-code">159625</td>
+          <td class="col-fund">嘉实国证绿色电力ETF</td>
+        </tr>
+        
+        <tr class="row-normal">
+          <td class="col-status status-text">常规</td>
+          <td class="col-name">中证细分旅游主题指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-19.15%</td>
+          <td class="col-num">15.729%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-short">4.3年</span></td>
+          <td class="col-code">159766</td>
+          <td class="col-fund">富国中证旅游主题ETF</td>
+        </tr>
+        
+        <tr class="row-normal">
+          <td class="col-status status-text">常规</td>
+          <td class="col-name">国证证券龙头指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-10.71%</td>
+          <td class="col-num">18.171%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">159993</td>
+          <td class="col-fund">鹏华国证证券龙头ETF</td>
+        </tr>
+        
+        <tr class="row-normal">
+          <td class="col-status status-text">常规</td>
+          <td class="col-name">国证石油天然气指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-8.10%</td>
+          <td class="col-num">20.354%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">159697</td>
+          <td class="col-fund">鹏华国证石油天然气ETF</td>
+        </tr>
+        
+        <tr class="row-normal">
+          <td class="col-status status-text">常规</td>
+          <td class="col-name">中证全指家用电器指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-4.74%</td>
+          <td class="col-num">28.986%</td>
+          <td class="col-num">5%</td>
+          <td class="col-span"><span class="span-short">5.7年</span></td>
+          <td class="col-code">159996</td>
+          <td class="col-fund">国泰中证全指家用电器ETF</td>
+        </tr>
+        
+        <tr class="row-normal">
+          <td class="col-status status-text">常规</td>
+          <td class="col-name">国证物流行业指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-4.25%</td>
+          <td class="col-num">31.932%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">561320</td>
+          <td class="col-fund">国泰中证内地运输主题ETF</td>
+        </tr>
+        
+        <tr class="row-normal">
+          <td class="col-status status-text">常规</td>
+          <td class="col-name">中证全指半导体指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-8.48%</td>
+          <td class="col-num">32.299%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-short">4.2年</span></td>
+          <td class="col-code">512480</td>
+          <td class="col-fund">国联安中证全指半导体ETF</td>
+        </tr>
+        
+        <tr class="row-normal">
+          <td class="col-status status-text">常规</td>
+          <td class="col-name">中证畜牧养殖指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-8.98%</td>
+          <td class="col-num">33.421%</td>
+          <td class="col-num">5%</td>
+          <td class="col-span"><span class="span-short">4.7年</span></td>
+          <td class="col-code">159865</td>
+          <td class="col-fund">国泰中证畜牧养殖ETF</td>
+        </tr>
+        
+        <tr class="row-normal">
+          <td class="col-status status-text">常规</td>
+          <td class="col-name">中证煤炭指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-4.23%</td>
+          <td class="col-num">33.622%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">515220</td>
+          <td class="col-fund">国泰中证煤炭ETF</td>
+        </tr>
+        
+        <tr class="row-normal">
+          <td class="col-status status-text">常规</td>
+          <td class="col-name">中证方正富邦保险主题指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-2.07%</td>
+          <td class="col-num">40.544%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">167301</td>
+          <td class="col-fund">方正富邦中证保险主题指数A</td>
+        </tr>
+        
+        <tr class="row-normal">
+          <td class="col-status status-text">常规</td>
+          <td class="col-name">国证食品饮料行业指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-3.95%</td>
+          <td class="col-num">40.915%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">159843</td>
+          <td class="col-fund">招商国证食品饮料ETF</td>
+        </tr>
+        
+        <tr class="row-normal">
+          <td class="col-status status-text">常规</td>
+          <td class="col-name">细分医药</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">-2.33%</td>
+          <td class="col-num">41.862%</td>
+          <td class="col-num">1%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">512120</td>
+          <td class="col-fund">华安中证细分医药ETF</td>
+        </tr>
+        
+        <tr class="row-normal">
+          <td class="col-status status-text">常规</td>
+          <td class="col-name">国证银行行业指数</td>
+          <td class="col-date">2026-12-01</td>
+          <td class="col-num">9.44%</td>
+          <td class="col-num">80.552%</td>
+          <td class="col-num">5%</td>
+          <td class="col-span"><span class="span-full">10.0年</span></td>
+          <td class="col-code">512800</td>
+          <td class="col-fund">华宝中证银行ETF</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
