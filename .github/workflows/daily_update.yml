@@ -1,6 +1,9 @@
 name: 每日收盘自动更新行业看板
 
 on:
+  push:
+    branches: [main]
+    paths: [update_dashboard.py]
   schedule:
     # 每周一至周五 UTC 08:00 运行 = 北京时间 16:00（A股收盘后）
     - cron: '0 8 * * 1-5'
